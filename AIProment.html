@@ -477,6 +477,131 @@
             margin-top: 6px;
         }
 
+        /* ==================== 动效排版（内嵌 SVG 动画） ==================== */
+        .anim-panel {
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-md);
+            background: linear-gradient(180deg, #f5fbf7, #fcfffd);
+            padding: 12px 14px 13px;
+            transition: var(--transition);
+        }
+        .anim-panel.disabled { opacity: 0.55; filter: grayscale(0.4); }
+        .anim-panel.disabled .anim-switch,
+        .anim-panel.disabled .anim-item,
+        .anim-panel.disabled .color-dot { cursor: not-allowed; }
+        .anim-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .anim-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+        }
+        .anim-switch {
+            position: relative;
+            display: inline-block;
+            width: 40px;
+            height: 22px;
+            border-radius: 999px;
+            background: #cfd8e6;
+            cursor: pointer;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+        .anim-switch .anim-knob {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+            transition: var(--transition);
+        }
+        .anim-switch.on { background: #07c160; }
+        .anim-switch.on .anim-knob { left: 20px; }
+        .anim-state {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: #eef1f8;
+            color: var(--text-sub);
+            white-space: nowrap;
+        }
+        .anim-state.on { background: #e3f8ec; color: #07994a; }
+        .anim-colors {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .color-dot {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid #fff;
+            box-shadow: 0 0 0 1px var(--border-color);
+            transition: var(--transition);
+        }
+        .color-dot:hover { transform: scale(1.12); }
+        .color-dot.active { box-shadow: 0 0 0 2px var(--text-main); transform: scale(1.08); }
+        .anim-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+            margin-top: 11px;
+        }
+        .anim-item {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 7px 9px;
+            border: 1.5px solid transparent;
+            border-radius: 10px;
+            background: #fff;
+            box-shadow: var(--shadow-card);
+            cursor: pointer;
+            transition: var(--transition);
+            user-select: none;
+            min-width: 0;
+        }
+        .anim-item:hover { border-color: #bfe8d2; }
+        .anim-item.active { border-color: #07c160; background: #f1faf5; }
+        .anim-item:not(.active) .anim-preview { opacity: 0.35; filter: grayscale(1); }
+        .anim-item:not(.active) .anim-item-name { color: var(--text-sub); }
+        .anim-preview {
+            width: 58px;
+            height: 30px;
+            border-radius: 8px;
+            background: #f2f5fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .anim-preview > svg { display: block; }
+        .anim-item-info { min-width: 0; }
+        .anim-item-name { font-size: 12.5px; font-weight: 700; line-height: 1.4; }
+        .anim-item-tip { font-size: 10.5px; color: var(--text-sub); line-height: 1.45; margin-top: 1px; }
+        .anim-note {
+            margin-top: 10px;
+            font-size: 11px;
+            line-height: 1.6;
+            color: var(--text-sub);
+            border-top: 1px dashed var(--border-color);
+            padding-top: 8px;
+        }
+        .meta-tag.anim { background: #e3f8ec; color: #07994a; }
+
         /* ==================== 响应式 ==================== */
         @media (max-width: 960px) {
             .main-content { flex-direction: column; }
@@ -533,10 +658,30 @@
                     <div class="domain-chips" id="domainChips"></div>
                 </div>
 
+                <!-- 动效排版 -->
+                <div id="animSection">
+                    <div class="section-label">
+                        <span class="no">3</span> 动效排版（SVG 动画）
+                        <span class="tip">仅公众号支持 · 让重点「自己会动」</span>
+                    </div>
+                    <div class="anim-panel" id="animPanel">
+                        <div class="anim-head">
+                            <div class="anim-title">
+                                <span class="anim-switch" id="animSwitch" role="switch" aria-checked="false" tabindex="0" title="启用 / 关闭内嵌 SVG 动效"><span class="anim-knob"></span></span>
+                                <span>启用 SVG 动效</span>
+                                <span class="anim-state" id="animStateText">未启用</span>
+                            </div>
+                            <div class="anim-colors" id="animColors" title="动效主色"></div>
+                        </div>
+                        <div class="anim-grid" id="animGrid"></div>
+                        <div class="anim-note">AI 会按模板把动效 SVG 图标插进正文。把回复整段存成 .html 用浏览器打开，全选复制后粘贴进公众号编辑器即可（编辑器不认时，可粘进秀米 / 135 的源码模式再同步到公众号）。</div>
+                    </div>
+                </div>
+
                 <!-- 素材输入 -->
                 <div>
                     <div class="section-label">
-                        <span class="no">3</span> 核心素材与信息内容
+                        <span class="no">4</span> 核心素材与信息内容
                         <span class="tip">素材越具体，成稿越真；可留空</span>
                     </div>
                     <textarea id="inputContent" placeholder="粘贴文章的核心素材：事实、数据、经历、观点、热点事件……&#10;成稿只会使用这里出现过的具体数字和信源，不会替你编造。"></textarea>
@@ -559,7 +704,7 @@
             <div class="right-panel">
                 <div class="output-head" style="display:flex;align-items:center;justify-content:space-between;">
                     <div class="section-label" style="margin-bottom:0;">
-                        <span class="no">4</span> 提示词
+                        <span class="no">5</span> 提示词
                         <span class="tip">随左侧选项与素材实时更新</span>
                     </div>
                 </div>
@@ -574,6 +719,7 @@
                             <span class="meta-tag" id="metaPlatform">平台：-</span>
                             <span class="meta-tag accent" id="metaDomain">领域：-</span>
                             <span class="meta-tag neutral" id="metaType">形态：-</span>
+                            <span class="meta-tag anim" id="metaAnim" style="display:none;">动效：SVG</span>
                             <span class="meta-tag neutral" id="metaCount">0 字</span>
                         </span>
                     </div>
@@ -639,8 +785,8 @@
 
     // 所有平台通用的交付规则：AI 的回复 = 成品本身，复制即发
     const DELIVERY_RULES = [
-        "回复里只有成品：前面没有开场白，后面没有说明、备选方案、修改建议、字数统计，也不向我提问。",
-        "不出现任何环节标注或结构标签（如把「标题」「开头」「钩子」「正文」「结尾」「总结」「互动」写成标注或小标题）；文中的小标题必须是带具体内容的短句。",
+        "除最上方那五个备选标题外，回复里只有成品正文：没有开场白，后面没有说明、修改建议、字数统计，也不向我提问。",
+        "不出现任何环节标注或结构标签（不写「标题候选」「开头」「钩子」「正文」「结尾」「总结」这类字样）；备选标题就是五行编号，正文里的小标题必须是带具体内容的短句。",
         "纯文本输出，不使用 Markdown 标记（井号标题、星号加粗、引用符、代码围栏、表格竖线）；小标题单独成行即可，强调靠独立成行和措辞。",
         "不出现待填写的内容：括号里的补充提示、XX、某某、「此处插入图片」之类一律不要。",
         "不写「本文由 AI 生成」之类的声明。"
@@ -655,8 +801,8 @@
             outputType: "图文长文",
             reality: "推荐流量已取代订阅触达成为主要来源，完读率、停留时长、在看与分享是核心权重；贴图短图文分流严重，长文必须靠低阅读成本留住人；搜一搜带来长期长尾流量，标题与首段关键词会影响收录；平台对标题党与 AI 水文有明确降权机制。",
             deliver: [
-                "第一行是文章标题，只给一个：15-25 字，核心搜索词前置，与正文强相关，可用反常识、悬念或强获得感，不做文不对题的标题党。",
-                "标题后空一行，接正文，正文写完即结束。"
+                "开头先给五个备选标题：从「1. 」编到「5. 」，一行一个、行间不空行，不加任何说明；每个 15-25 字，核心搜索词前置，五个角度互不重复（数字、悬念、反常识、痛点、获得感各取其一），可以有张力，但不能文不对题。",
+                "五个标题后空一行，接正文，正文写完即结束。"
             ],
             format: [
                 "分段：以一句一段为主，每段 1-3 行（约 20-50 字），一段只讲一个意思；段与段之间空一行，不连排成「豆腐块」。",
@@ -688,8 +834,8 @@
             outputType: "深度图文",
             reality: "冷启动先给 500-1000 曝光测数据，完读率不达标就直接断推；深度、垂直、有信息增量的长文有独立流量池，泛资讯与短快讯持续萎缩；收藏、转发的权重高于点赞；账号领域垂直是硬指标；平台重点整治 AI 批量水文、洗稿与虚构「亲身经历」。",
             deliver: [
-                "第一行是文章标题，只给一个：15-25 字，含领域主关键词与明确利益点，可用数字、悬念或反常识，不做夸张标题党。",
-                "标题后空一行，接正文，正文写完即结束。"
+                "开头先给五个备选标题：从「1. 」编到「5. 」，一行一个、行间不空行，不加任何说明；每个 15-25 字，含领域主关键词与明确利益点，五个角度互不重复（数字、悬念、反常识、对比、结论各取其一），可以抓眼球，但不做夸张标题党。",
+                "五个标题后空一行，接正文，正文写完即结束。"
             ],
             format: [
                 "分段：每段 50 字以内（手机端 2-3 行），每段首句即该段核心结论，只读首句也能看懂全文脉络。",
@@ -721,8 +867,8 @@
             outputType: "图文笔记",
             reality: "搜索流量占比已过半，标题与前 100 字的关键词决定长尾曝光；内容质量分不达标直接不进推荐池，空话套话和纯 AI 洗稿会被降权；600 字以上长图文的推荐表现明显更好；互动权重里评论、转发、关注远高于浅层点赞；「活人感」已从加分项变成及格线。",
             deliver: [
-                "第一行是笔记标题，只给一个：20 字以内，「搜索词 + 情绪词」结构且搜索词前置，可带 1 个 emoji 或数字，不堆砌关键词。",
-                "标题后空一行，接正文。",
+                "开头先给五个备选标题：从「1. 」编到「5. 」，一行一个、行间不空行，不加任何说明；每个 20 字以内，「搜索词 + 情绪词」结构且搜索词前置，可带 1 个 emoji 或数字，五个角度互不重复，不堆砌关键词。",
+                "五个标题后空一行，接正文。",
                 "正文后空一行，最后一行是 8-12 个话题标签（井号加词，空格分隔）：2-3 个核心大词、3-4 个长尾词、2-3 个场景词。标签行是全文最后一行。"
             ],
             format: [
@@ -754,8 +900,8 @@
             outputType: "问答长答",
             reality: "回答会被推荐流和搜索长期消费，长尾价值远高于即时热点；用户极度反感「谢邀」「故事会开头」和营销软广；专业度、信息密度、可验证的引用决定赞同与收藏；先给结论、再给论证链，是当下最稳的阅读预期。",
             deliver: [
-                "这是一篇回答：不写标题，不写称呼和开场，第一句就是结论。",
-                "回答写完即结束。"
+                "开头先给五个备选标题：从「1. 」编到「5. 」，一行一个、行间不空行，不加任何说明；每个 15-25 字，用结论式或疑问式点明回答的核心判断，五个角度互不重复。",
+                "五个标题后空一行，直接写回答：不重复标题，不写称呼和开场，第一句就是结论；回答写完即结束。"
             ],
             format: [
                 "分段：每段 3-5 行，一段完成一个论证动作；段与段之间空一行，不用首行缩进。",
@@ -787,8 +933,8 @@
             outputType: "口播稿",
             reality: "前 3 秒决定完播，完播率、复看与评论权重最高；大量用户静音刷视频，字幕就是主信息通道；口播要能被「听懂」，书面语和长难句会直接劝退。同样适用于视频号。",
             deliver: [
-                "回复只有口播台词本身，可以直接放进提词器照着念。",
-                "不写标题，不标时间轴或段落名，不写画面、字幕、镜头提示，不加括号里的语气与动作说明。"
+                "开头先给五个备选标题（视频标题或封面大字）：从「1. 」编到「5. 」，一行一个、行间不空行，不加任何说明；每个 15-20 字，直接给结果或勾起好奇，五个角度互不重复。",
+                "五个标题后空一行，接口播台词；台词里不再念标题。台词可以直接放进提词器照着念，不标时间轴或段落名，不写画面、字幕、镜头提示，不加括号里的语气与动作说明。"
             ],
             format: [
                 "一行一句，单句不超过 15 字，方便直接断成字幕。",
@@ -894,6 +1040,103 @@
         }
     };
 
+    /* ==================== 动效排版（内嵌 SVG · SMIL 动画） ==================== */
+
+    // 每个组件 = 一段可直接复制的 SVG（SMIL 动画，公众号正文原生支持，不需要 JavaScript）
+    // 只允许改颜色占位，其余标签 / 属性 / 动画参数在提示词里要求 AI 原样照抄
+    const ANIM_COMPONENTS = {
+        pulse: {
+            name: '呼吸圆点',
+            tip: '小标题行首 · 视觉锚点',
+            promptUse: '放在小标题行首或最需要被看到的那段行首，做视觉锚点；全文 2-4 处。',
+            build: c => `<svg width="14" height="14" viewBox="0 0 14 14" style="display:inline-block;vertical-align:-2px;margin-right:6px;overflow:visible"><circle cx="7" cy="7" r="3" fill="${c}"/><circle cx="7" cy="7" r="3" fill="none" stroke="${c}" stroke-width="1.2"><animate attributeName="r" values="3;6.6" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.9;0" dur="1.6s" repeatCount="indefinite"/></circle></svg>`
+        },
+        arrow: {
+            name: '滑动箭头',
+            tip: '提示句行尾 · 引导继续看',
+            promptUse: '放在一句提示或过渡语的行尾（如「接着往下看」这类转折句旁边），暗示读者继续；全文 1-2 处。',
+            build: c => `<svg width="26" height="10" viewBox="0 0 26 10" style="display:inline-block;vertical-align:middle;margin-left:6px;overflow:visible"><g><animateTransform attributeName="transform" type="translate" values="0 0;4 0;0 0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1" dur="1.4s" repeatCount="indefinite"/><path d="M1 5H20M16 1.6L20 5L16 8.4" fill="none" stroke="${c}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`
+        },
+        underline: {
+            name: '划线强调',
+            tip: '金句下方 · 自动划出',
+            promptUse: '放在全文最有分量的那一句正下方：那一句先用 <p> 单独成段，再紧跟一行这个 svg（单独成行，不包进 <p>）；全文 1-2 处。',
+            build: c => `<svg width="100%" height="8" viewBox="0 0 300 8" preserveAspectRatio="none" style="display:block;margin-top:2px;overflow:visible"><path d="M3 4H297" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-dasharray="294" stroke-dashoffset="294"><animate attributeName="stroke-dashoffset" values="294;0;0;294" keyTimes="0;0.32;0.82;1" calcMode="spline" keySplines="0.4 0 0.2 1;0 0 1 1;0.4 0 0.2 1" dur="4s" repeatCount="indefinite"/></path></svg>`
+        },
+        divider: {
+            name: '流光分隔线',
+            tip: '大节之间 · 流光分隔',
+            promptUse: '放在两个大节之间当分隔线，代替空行（单独成行，不包进 <p>）；全文 2-3 处。',
+            build: c => `<svg width="100%" height="4" viewBox="0 0 300 4" preserveAspectRatio="none" style="display:block;margin:26px 0;overflow:visible"><line x1="0" y1="2" x2="300" y2="2" stroke="#E4E9F2" stroke-width="1.5"/><line x1="0" y1="2" x2="300" y2="2" stroke="${c}" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="60 240" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="0;-300" dur="3s" repeatCount="indefinite"/></line></svg>`
+        },
+        star: {
+            name: '闪烁星标',
+            tip: '首尾短句 · 闪烁点缀',
+            promptUse: '放在开头第一句或结尾最后一句的文字两端做点缀（「星标 + 文字 + 星标」），正文中间不用；全文 1-2 处。',
+            build: c => `<svg width="18" height="18" viewBox="0 0 24 24" style="display:inline-block;vertical-align:-3px;margin:0 4px;overflow:visible"><g><animateTransform attributeName="transform" type="rotate" values="-6 12 12;6 12 12;-6 12 12" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0.45;1" dur="2.4s" repeatCount="indefinite"/><path d="M12 2.5l2.3 7.2 7.2 2.3-7.2 2.3L12 21.5l-2.3-7.2L2.5 12l7.2-2.3z" fill="${c}"/></g></svg>`
+        }
+    };
+
+    const ANIM_COLOR_PRESETS = [
+        { name: '微信绿', value: '#07C160' },
+        { name: '主色蓝', value: '#4F7CFF' },
+        { name: '热度红', value: '#FF2442' },
+        { name: '活力橙', value: '#F97316' },
+        { name: '质感紫', value: '#8B5CF6' }
+    ];
+
+    // 只有公众号编辑器保留内嵌 SVG 与 SMIL 动画，其他平台不生效
+    const ANIM_SUPPORT_PLATFORMS = ['公众号'];
+
+    const animState = {
+        enabled: false,
+        color: ANIM_COLOR_PRESETS[0].value,
+        components: { pulse: true, arrow: true, underline: true, divider: true, star: true }
+    };
+
+    // 动效版交付规则：整个回复 = 一个可直接渲染的 HTML 片段（五个备选标题藏在开头注释里，不显示在正文）
+    const EFFECT_DELIVER = [
+        "整段回复就是一个 HTML 片段本身：没有开场白、解释或结尾说明，不要用 Markdown 代码围栏包裹，也不要写成完整网页（不写 doctype、html、head、body）。",
+        "第一行是一条 HTML 注释，里面放五个备选标题，格式固定：<!-- 备选标题（填到标题栏用，不会显示在正文） 换行 1. ××× 换行 2. ××× 换行 3. ××× 换行 4. ××× 换行 5. ××× 换行 -->；每个 15-25 字，核心搜索词前置，五个角度互不重复（数字、悬念、反常识、痛点、获得感各取其一），可以有张力，但不能文不对题。",
+        "注释之后紧接着就是正文的 HTML：外层用一个 <section style=\"font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.8;color:#333333;letter-spacing:0.5px\"> 把全部正文包起来，正文写完即结束。",
+        "正文只允许使用这些标签：section、p、strong、span、br，以及「动效排版」一节给出的 svg 模板；样式一律写在行内 style 里，不写 class、id、<style>、<script>、事件属性，不引用任何外部图片、字体、样式表或超链接。",
+        "HTML 里不出现任何环节标注或结构标签（不写「标题候选」「开头」「钩子」「正文」「结尾」「总结」这类字样）；小标题都是带具体内容或观点的短句。",
+        "不出现待填写的内容：括号里的补充提示、XX、某某、「此处插入图片」之类一律不要。",
+        "不写「本文由 AI 生成」之类的声明。"
+    ];
+
+    // 动效版排版规则（把「空行分段」换成行内样式的 <p>，样式需能跟着 HTML 一起粘进公众号）
+    const EFFECT_FORMAT = [
+        "分段：以一句一段为主，每段 1-3 句（约 20-50 字），一段只讲一个意思；每段一律写成 <p style=\"margin:0 0 16px\">…</p>，靠 margin 留段间距，不要用 <br> 攒空行。",
+        "节奏：语义转折处另起一段；最有分量的句子单独成段，用 <strong> 加粗，或按「动效排版」给它加划线强调；每 300-500 字用一个独立成行的小标题切块。",
+        "小标题：全文 3-4 个，一律写成 <p style=\"margin:32px 0 14px;font-size:18px;font-weight:700;line-height:1.5;color:#1f2733\">…</p>，每个都是带具体信息或观点的短句，读者只扫小标题也知道这一节讲什么。",
+        "不用首行缩进；段落长度刻意不均匀；需要并列列举时每条独立成一个 <p>。",
+        "强调只用 <strong> 和动效图标，不用下划线、斜体、删除线和花哨字体。"
+    ];
+
+    const animEffective = () => ANIM_SUPPORT_PLATFORMS.includes(currentPlatform) && animState.enabled;
+
+    function buildAnimRules() {
+        const c = animState.color;
+        const keys = Object.keys(ANIM_COMPONENTS).filter(k => animState.components[k]);
+        const lines = [
+            "正文可以穿插下面的 SVG 动效图标，让重点和转折「自己会动」。硬性约束：",
+            "- 只能原样照搬下面模板里的整段 <svg>…</svg> 代码（标签、属性、动画参数一字不改，颜色已经是本套主色，不要改色、不要缩放、不要增删属性）；同一模板可以重复使用。",
+            "- 禁止 JavaScript、CSS animation / @keyframes、<style>、class；禁止引用外部图片、字体或链接；动画全部是模板里写好的无限循环 SMIL，照抄即可。",
+            "- 动效是点睛不是主角：全文总共 4-8 处，同一段落最多 1 处，不连续三段都放，正文第一段不放。",
+            "- 严格按每个组件的「位置」使用：呼吸圆点、滑动箭头、闪烁星标放在 <p> 内、与文字同行（行首或行尾）；划线强调、流光分隔线按模板整行单独放，不要包进 <p>。",
+            ""
+        ];
+        for (const k of keys) {
+            const comp = ANIM_COMPONENTS[k];
+            lines.push(`【${comp.name}】位置：${comp.promptUse}`);
+            lines.push("模板：");
+            lines.push(comp.build(c));
+            lines.push("");
+        }
+        return lines.join("\n").trim();
+    }
+
     const DEFAULT_PLATFORM = "公众号";
     const DEFAULT_DOMAIN = "汽车";
 
@@ -924,6 +1167,7 @@
         }
         syncMeta();
         renderInsight();
+        renderAnim();
     }
 
     function syncMeta() {
@@ -955,6 +1199,7 @@
             wrap.appendChild(chip);
         }
         syncMeta();
+        renderAnim();
     }
 
     /* ==================== 提示词生成 ==================== */
@@ -971,25 +1216,57 @@
         const content = document.getElementById('inputContent').value.trim();
         const material = content || "（未提供素材）请在该领域自选一个常见而具体的话题，直接写出成品。";
 
+        // 动效模式：仅公众号 + 已开启 + 至少选了一个组件
+        const effectKeys = Object.keys(ANIM_COMPONENTS).filter(k => animState.components[k]);
+        const htmlMode = animEffective() && effectKeys.length > 0;
+
+        const taskBlock = htmlMode
+            ? `基于文末的素材，写一篇发布在「${platform}」的${pCfg.outputType}，并按「动效排版」一节的要求穿插内嵌 SVG 动效。
+我会把你回复的 HTML 存成 .html 用浏览器打开，全选复制后原样粘贴进公众号编辑器，不做任何删改。所以你的回复从第一个字到最后一个字，都必须是能直接渲染的成品本身；粘贴进公众号后，动效会自动循环播放。`
+            : `基于文末的素材，写一篇发布在「${platform}」的${pCfg.outputType}。
+我会把你的整段回复原样复制、粘贴、发布，不做任何删改。所以你的回复从第一个字到最后一个字，都必须是成品本身。`;
+
+        const deliverRules = htmlMode ? EFFECT_DELIVER : [...pCfg.deliver, ...DELIVERY_RULES];
+        const formatRules = htmlMode ? EFFECT_FORMAT : pCfg.format;
+        const lengthLine = htmlMode
+            ? `${pCfg.wordCount}（按纯文字统计，HTML 标签与 SVG 代码不计入）。不注水，不重复表达，不写凑字数的过渡段。`
+            : `${pCfg.wordCount}。不注水，不重复表达，不写凑字数的过渡段。`;
+
+        const selfCheck = htmlMode ? [
+            "最上面是开头注释里的五行编号标题，五个之间角度确实不同，且每一个都经得起「点进去是不是这个内容」的检验；注释的 <!-- 与 --> 完整成对。",
+            "注释之后只有一个外层 <section> 包住全部正文，所有标签正确闭合，正文最后一句就是回复最后一句。",
+            "正文只用了 section、p、strong、span、br 和「动效排版」给出的 svg 模板；没有任何 class、id、<style>、<script>、事件属性、外部图片或链接。",
+            "每个动效 SVG 都是模板原样（颜色也没改），全文 4-8 处、同一段最多 1 处、正文第一段没有，且都放在规定的位置上。",
+            "通读一遍：有没有任何需要发布者删除、替换或补充的字样？有就改掉。",
+            "有没有 Markdown 符号、环节标注、多余的备选方案或写给我的话？有就删掉。"
+        ] : [
+            "最上面是五行编号标题，五个之间角度确实不同，且每一个都经得起「点进去是不是这个内容」的检验。",
+            "标题之后是正文，正文最后一句就是全文最后一句。",
+            "通读一遍：有没有任何需要发布者删除、替换或补充的字样？有就改掉。",
+            "有没有 Markdown 符号、环节标注、多余的备选方案或写给我的话？有就删掉。"
+        ];
+
         return `# 角色
 你是深耕「${domain}」领域的资深内容创作者，长期在「${platform}」发布内容，清楚这里的读者怎么读、平台怎么推。
 ${dCfg.context}
 
 # 任务
-基于文末的素材，写一篇发布在「${platform}」的${pCfg.outputType}。
-我会把你的整段回复原样复制、粘贴、发布，不做任何删改。所以你的回复从第一个字到最后一个字，都必须是成品本身。
+${taskBlock}
 
 # 交付格式（硬性要求）
-${bullets([...pCfg.deliver, ...DELIVERY_RULES])}
+${bullets(deliverRules)}
 
 # 平台现实（写作要顺应）
 ${pCfg.reality}
 
 # 篇幅
-${pCfg.wordCount}。不注水，不重复表达，不写凑字数的过渡段。
+${lengthLine}
 
 # 排版
-${bullets(pCfg.format)}
+${bullets(formatRules)}${htmlMode ? `
+
+# 动效排版（内嵌 SVG 动画 · 公众号原生支持）
+${buildAnimRules()}` : ''}
 
 # 文风
 ${bullets(pCfg.style)}
@@ -1004,9 +1281,7 @@ ${bullets(GLOBAL_RULES)}
 ${numbered(pCfg.structure)}
 
 # 输出前自检（默默完成，不输出检查过程）
-- 回复的第一行是成品的第一行，最后一行是成品的最后一行。
-- 通读一遍：有没有任何需要发布者删除、替换或补充的字样？有就改掉。
-- 有没有 Markdown 符号、环节标注、备选项或写给我的话？有就删掉。
+${bullets(selfCheck)}
 
 # 素材
 ${material}
@@ -1018,7 +1293,83 @@ ${material}
         const out = document.getElementById('outputPrompt');
         out.value = buildPrompt();
         document.getElementById('metaCount').textContent = out.value.length + ' 字';
+        const eff = animEffective() && Object.values(animState.components).some(Boolean);
+        document.getElementById('metaAnim').style.display = eff ? '' : 'none';
         saveState();
+    }
+
+    /* ==================== 动效排版 UI ==================== */
+
+    function renderAnim() {
+        const supported = ANIM_SUPPORT_PLATFORMS.includes(currentPlatform);
+        const panel = document.getElementById('animPanel');
+        const sw = document.getElementById('animSwitch');
+        const stateText = document.getElementById('animStateText');
+        const grid = document.getElementById('animGrid');
+        const colors = document.getElementById('animColors');
+
+        panel.classList.toggle('disabled', !supported);
+        sw.classList.toggle('on', animState.enabled);
+        sw.setAttribute('aria-checked', animState.enabled ? 'true' : 'false');
+        stateText.classList.toggle('on', animState.enabled);
+        stateText.textContent = !supported ? '仅公众号可用' : (animState.enabled ? '已启用' : '未启用');
+
+        // 颜色
+        colors.innerHTML = '';
+        for (const preset of ANIM_COLOR_PRESETS) {
+            const dot = document.createElement('span');
+            dot.className = 'color-dot' + (preset.value.toLowerCase() === animState.color.toLowerCase() ? ' active' : '');
+            dot.style.background = preset.value;
+            dot.title = preset.name + ' ' + preset.value;
+            dot.onclick = () => {
+                if (!ANIM_SUPPORT_PLATFORMS.includes(currentPlatform)) return;
+                animState.color = preset.value;
+                renderAnim();
+                refreshPrompt();
+            };
+            colors.appendChild(dot);
+        }
+
+        // 组件（预览直接用同一套 SVG 模板，所见即所得）
+        grid.innerHTML = '';
+        for (const [key, comp] of Object.entries(ANIM_COMPONENTS)) {
+            const on = !!animState.components[key];
+            const item = document.createElement('div');
+            item.className = 'anim-item' + (on ? ' active' : '');
+            item.title = on ? '点击取消该组件' : '点击启用该组件';
+            item.innerHTML = `
+                <div class="anim-preview">${comp.build(animState.color)}</div>
+                <div class="anim-item-info">
+                    <div class="anim-item-name">${comp.name}</div>
+                    <div class="anim-item-tip">${comp.tip}</div>
+                </div>
+            `;
+            item.onclick = () => {
+                if (!ANIM_SUPPORT_PLATFORMS.includes(currentPlatform)) {
+                    showToast('warn', 'SVG 动效目前只支持公众号，先切到「公众号」');
+                    return;
+                }
+                if (animState.components[key] && Object.values(animState.components).filter(Boolean).length === 1) {
+                    showToast('warn', '至少保留一个动效组件');
+                    return;
+                }
+                animState.components[key] = !animState.components[key];
+                renderAnim();
+                refreshPrompt();
+            };
+            grid.appendChild(item);
+        }
+    }
+
+    function toggleAnim() {
+        if (!ANIM_SUPPORT_PLATFORMS.includes(currentPlatform)) {
+            showToast('warn', 'SVG 动效目前只支持公众号，先切到「公众号」');
+            return;
+        }
+        animState.enabled = !animState.enabled;
+        renderAnim();
+        refreshPrompt();
+        showToast('ok', animState.enabled ? '已开启 SVG 动效，提示词已更新' : '已关闭 SVG 动效');
     }
 
     function saveState() {
@@ -1026,7 +1377,12 @@ ${material}
             localStorage.setItem(STORE_KEY, JSON.stringify({
                 p: currentPlatform,
                 d: currentDomain,
-                c: document.getElementById('inputContent').value
+                c: document.getElementById('inputContent').value,
+                a: {
+                    enabled: animState.enabled,
+                    color: animState.color,
+                    components: { ...animState.components }
+                }
             }));
         } catch (e) { /* 隐私模式等场景下忽略 */ }
     }
@@ -1039,6 +1395,18 @@ ${material}
             if (typeof s.c === 'string') {
                 document.getElementById('inputContent').value = s.c;
                 document.getElementById('charCount').textContent = s.c.length;
+            }
+            if (s.a && typeof s.a === 'object') {
+                animState.enabled = !!s.a.enabled;
+                if (ANIM_COLOR_PRESETS.some(x => x.value.toLowerCase() === String(s.a.color || '').toLowerCase())) {
+                    animState.color = s.a.color;
+                }
+                if (s.a.components && typeof s.a.components === 'object') {
+                    for (const k of Object.keys(ANIM_COMPONENTS)) {
+                        if (typeof s.a.components[k] === 'boolean') animState.components[k] = s.a.components[k];
+                    }
+                    if (!Object.values(animState.components).some(Boolean)) animState.components.pulse = true;
+                }
             }
         } catch (e) { /* 存档损坏时用默认值 */ }
     }
@@ -1100,6 +1468,15 @@ ${material}
         if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
             e.preventDefault();
             copyResult();
+        }
+    });
+
+    // 动效开关：点击 / 键盘均可切换
+    document.getElementById('animSwitch').addEventListener('click', toggleAnim);
+    document.getElementById('animSwitch').addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleAnim();
         }
     });
 
