@@ -602,6 +602,163 @@
         }
         .meta-tag.anim { background: #e3f8ec; color: #07994a; }
 
+        /* ==================== 模式 Tab ==================== */
+        .mode-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+        button.mode-tab {
+            flex: 0 0 auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 10px 20px;
+            border-radius: 999px;
+            border: 1.5px solid var(--border-color);
+            background: #fff;
+            color: #5b6880;
+            font-size: 13.5px;
+            font-weight: 700;
+            box-shadow: var(--shadow-card);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        button.mode-tab:hover { border-color: var(--primary); color: var(--primary-deep); }
+        button.mode-tab.active {
+            background: linear-gradient(135deg, var(--primary-deep), var(--primary));
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 6px 16px rgba(79, 124, 255, 0.3);
+        }
+
+        /* ==================== 成稿排版：Markdown → 公众号 ==================== */
+        .article-layout {
+            display: flex;
+            gap: 34px;
+            align-items: flex-start;
+        }
+        .article-left {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+        #mdInput {
+            height: 560px;
+            font-family: 'Fira Code', Consolas, Monaco, 'Microsoft YaHei', monospace;
+            font-size: 13px;
+            line-height: 1.75;
+            white-space: pre-wrap;
+            word-break: break-word;
+            resize: vertical;
+        }
+        .article-tips {
+            margin-top: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .article-tip {
+            font-size: 12px;
+            line-height: 1.7;
+            color: var(--text-sub);
+            background: #f7f9fd;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 9px 12px;
+        }
+        .article-tip b { color: #3b4a63; }
+        .article-tip code {
+            background: #eef2fa;
+            padding: 1px 5px;
+            border-radius: 4px;
+            font-size: 11.5px;
+            color: #d6336c;
+            font-family: Consolas, Monaco, monospace;
+        }
+        .article-right {
+            flex: 0 0 420px;
+            width: 420px;
+            position: sticky;
+            top: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .preview-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .phone-frame {
+            background: #1c2230;
+            border-radius: 34px;
+            padding: 10px;
+            box-shadow: 0 18px 44px rgba(28, 34, 48, 0.26);
+        }
+        .phone-top {
+            height: 18px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        .phone-notch {
+            width: 72px;
+            height: 5px;
+            border-radius: 999px;
+            background: #3d4760;
+            margin-top: 4px;
+        }
+        .phone-screen {
+            background: #fff;
+            border-radius: 26px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 760px;
+        }
+        .wx-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            border-bottom: 1px solid #eef1f6;
+            color: #1f2733;
+            flex-shrink: 0;
+        }
+        .wx-back { font-size: 22px; line-height: 1; color: #333; font-weight: 400; }
+        .wx-title { font-size: 14.5px; font-weight: 600; }
+        .wx-more { letter-spacing: 1px; color: #5b6880; font-weight: 700; }
+        .wx-scroll {
+            flex: 1;
+            overflow-y: auto;
+            background: #fff;
+        }
+        .wx-scroll::-webkit-scrollbar { width: 6px; }
+        .wx-scroll::-webkit-scrollbar-thumb { background: #dfe5f0; border-radius: 999px; }
+        .wx-article {
+            padding: 20px 18px 34px;
+            min-height: 100%;
+        }
+        .wx-empty {
+            color: #9aa5b8;
+            font-size: 13px;
+            text-align: center;
+            padding: 130px 30px;
+            line-height: 2;
+        }
+        .wx-empty svg { display: block; margin: 0 auto 12px; color: #c3cde0; }
+
+        @media (max-width: 960px) {
+            .article-layout { flex-direction: column; }
+            .article-right { position: static; width: 100%; flex: 0 0 auto; }
+            .phone-screen { height: 560px; }
+            #mdInput { height: 360px; }
+        }
+
         /* ==================== 响应式 ==================== */
         @media (max-width: 960px) {
             .main-content { flex-direction: column; }
@@ -628,7 +785,7 @@
         <div class="header-text">
             <h1>AI <span class="hl">提示词生成工具</span></h1>
             <p>
-                选平台、选领域、贴素材，把提示词丢给 AI，拿回来的就是能直接发布的成稿
+                选平台、选领域、贴素材生成提示词 → 把 AI 返回的 Markdown 粘回来 → 预览公众号样式并一键复制
                 <span class="kbd-hint">
                     <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                     无占位 · 无标签 · 无需删改
@@ -637,7 +794,18 @@
         </div>
     </div>
 
-    <div class="main-card">
+    <div class="mode-tabs" id="modeTabs">
+        <button class="mode-tab active" data-pane="promptPane">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3Z"/></svg>
+            ① 生成提示词
+        </button>
+        <button class="mode-tab" data-pane="articlePane">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            ② 成稿排版 · Markdown → 公众号
+        </button>
+    </div>
+
+    <div class="main-card" id="promptPane">
         <div class="main-content">
             <div class="left-panel">
                 <!-- 平台选择 -->
@@ -662,7 +830,7 @@
                 <div id="animSection">
                     <div class="section-label">
                         <span class="no">3</span> 动效排版（SVG 动画）
-                        <span class="tip">仅公众号支持 · 让重点「自己会动」</span>
+                        <span class="tip">仅公众号支持 · AI 按内容自选</span>
                     </div>
                     <div class="anim-panel" id="animPanel">
                         <div class="anim-head">
@@ -674,7 +842,7 @@
                             <div class="anim-colors" id="animColors" title="动效主色"></div>
                         </div>
                         <div class="anim-grid" id="animGrid"></div>
-                        <div class="anim-note">AI 会按模板把动效 SVG 图标插进正文。把回复整段存成 .html 用浏览器打开，全选复制后粘贴进公众号编辑器即可（编辑器不认时，可粘进秀米 / 135 的源码模式再同步到公众号）。</div>
+                        <div class="anim-note">勾选的是<b>候选池</b>：AI 会按文章内容自己挑合适的用，不会全部堆进文中。拿到 AI 的 Markdown 成稿后，到「② 成稿排版」页粘贴，即可实时预览公众号样式并一键复制。</div>
                     </div>
                 </div>
 
@@ -734,6 +902,58 @@
                     </div>
                     <div class="insight-reality" id="insightReality"></div>
                     <ul class="insight-list" id="insightList"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ② 成稿排版：Markdown → 公众号 ==================== -->
+    <div class="main-card" id="articlePane" style="display:none;">
+        <div class="article-layout">
+            <div class="article-left">
+                <div class="section-label">
+                    <span class="no">A</span> 粘贴 AI 成稿（Markdown）
+                    <span class="tip">也支持直接粘贴 HTML 片段 · 自动识别</span>
+                </div>
+                <textarea id="mdInput" spellcheck="false" placeholder="把 AI 返回的整篇成稿粘贴到这里……&#10;&#10;支持：## 小标题、**加粗**、- 无序列表、1. 有序列表、> 引用、--- 分隔线、表格、图片、`行内代码`&#10;以及内嵌的 <svg> 动效代码（原样保留，不会当文字显示）"></textarea>
+                <div class="char-count"><span id="mdCount">0</span> 字</div>
+
+                <div class="btn-group" style="margin-top:14px;">
+                    <button class="btn-generate" onclick="copyArticle()">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                        <span>一键复制公众号格式</span>
+                    </button>
+                    <button class="btn-clear" onclick="clearMd()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                        <span>清空成稿</span>
+                    </button>
+                </div>
+
+                <div class="article-tips">
+                    <div class="article-tip"><b>复制出来的已是公众号格式：</b>全选复制后，打开公众号后台编辑器 <b>Ctrl+V</b> 直接粘贴即可，标题、段落、引用、列表、表格和 SVG 动效都带行内样式，不需要再调格式。</div>
+                    <div class="article-tip">Markdown 里的 <code>## 小标题</code> 会变成带色条的公众号小标题，<code>---</code> 变成分隔线，开头的 HTML 注释（如备选标题）会自动隐藏、不进入正文。</div>
+                    <div class="article-tip">图片若是外链地址，粘贴进公众号后需要按提示重新上传；动效 SVG 若被编辑器过滤，可把成稿改粘进秀米 / 135 的源码模式再同步。</div>
+                </div>
+            </div>
+
+            <div class="article-right">
+                <div class="preview-head">
+                    <div class="section-label" style="margin-bottom:0;">
+                        <span class="no">B</span> 公众号样式预览
+                        <span class="tip">实时渲染 · 即复制内容</span>
+                    </div>
+                    <div class="preview-meta"><span class="meta-tag" id="mdModeTag">待粘贴</span></div>
+                </div>
+                <div class="phone-frame">
+                    <div class="phone-top">
+                        <span class="phone-notch"></span>
+                    </div>
+                    <div class="phone-screen">
+                        <div class="wx-bar"><span class="wx-back">‹</span><span class="wx-title">公众号文章预览</span><span class="wx-more">···</span></div>
+                        <div class="wx-scroll">
+                            <div id="wxPreview" class="wx-article"></div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1074,6 +1294,55 @@
             tip: '首尾短句 · 闪烁点缀',
             promptUse: '放在开头第一句或结尾最后一句的文字两端做点缀（「星标 + 文字 + 星标」），正文中间不用；全文 1-2 处。',
             build: c => `<svg width="18" height="18" viewBox="0 0 24 24" style="display:inline-block;vertical-align:-3px;margin:0 4px;overflow:visible"><g><animateTransform attributeName="transform" type="rotate" values="-6 12 12;6 12 12;-6 12 12" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0.45;1" dur="2.4s" repeatCount="indefinite"/><path d="M12 2.5l2.3 7.2 7.2 2.3-7.2 2.3L12 21.5l-2.3-7.2L2.5 12l7.2-2.3z" fill="${c}"/></g></svg>`
+        },
+        typing: {
+            name: '跳动三点',
+            tip: '句尾停顿 · 未完待续',
+            promptUse: '放在句尾或过渡句末尾，制造「还有下文」的停顿感；全文 1-2 处。',
+            build: c => `<svg width="26" height="10" viewBox="0 0 26 10" style="display:inline-block;vertical-align:middle;margin-left:4px;overflow:visible"><g fill="${c}"><circle cx="4" cy="5" r="2.2"><animate attributeName="cy" values="5;2.2;5;5" keyTimes="0;0.3;0.6;1" dur="1.2s" begin="0s" repeatCount="indefinite"/></circle><circle cx="13" cy="5" r="2.2"><animate attributeName="cy" values="5;2.2;5;5" keyTimes="0;0.3;0.6;1" dur="1.2s" begin="0.18s" repeatCount="indefinite"/></circle><circle cx="22" cy="5" r="2.2"><animate attributeName="cy" values="5;2.2;5;5" keyTimes="0;0.3;0.6;1" dur="1.2s" begin="0.36s" repeatCount="indefinite"/></circle></g></svg>`
+        },
+        arrowflow: {
+            name: '流动箭头',
+            tip: '转折句尾 · 节奏推进',
+            promptUse: '放在表示推进、连续、加速的句子末尾（如「三步走完」「一波接一波」这类），三个箭头依次点亮向前；全文 1-2 处。',
+            build: c => `<svg width="34" height="12" viewBox="0 0 34 12" style="display:inline-block;vertical-align:middle;margin-left:5px;overflow:visible"><g fill="none" stroke="${c}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l4 4-4 4"><animate attributeName="opacity" values="0.2;1;0.2" dur="1.2s" begin="0s" repeatCount="indefinite"/></path><path d="M12 2l4 4-4 4"><animate attributeName="opacity" values="0.2;1;0.2" dur="1.2s" begin="0.2s" repeatCount="indefinite"/></path><path d="M22 2l4 4-4 4"><animate attributeName="opacity" values="0.2;1;0.2" dur="1.2s" begin="0.4s" repeatCount="indefinite"/></path></g></svg>`
+        },
+        check: {
+            name: '对勾绘制',
+            tip: '要点行首 · 手写打勾',
+            promptUse: '放在清单、要点、结论的行首当勾选标记，对勾会一笔一笔反复画出来；全文 2-4 处。',
+            build: c => `<svg width="16" height="16" viewBox="0 0 24 24" style="display:inline-block;vertical-align:-3px;margin-right:6px;overflow:visible"><path d="M4 12.5l5.2 5.2L20 6.5" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="24" stroke-dashoffset="24"><animate attributeName="stroke-dashoffset" values="24;0;0;24" keyTimes="0;0.35;0.85;1" calcMode="spline" keySplines="0.4 0 0.2 1;0 0 1 1;0.4 0 0.2 1" dur="3.2s" repeatCount="indefinite"/></path></svg>`
+        },
+        heartbeat: {
+            name: '心跳爱心',
+            tip: '金句行首 · 情绪共鸣',
+            promptUse: '放在情绪、共鸣类段落或短句的行首（情感、生活、健康类内容最契合），让文字跟着「跳一下」；全文 1-2 处。',
+            build: c => `<svg width="16" height="16" viewBox="0 0 24 24" style="display:inline-block;vertical-align:-3px;margin-right:5px;overflow:visible"><g transform="translate(12 12)"><g><animateTransform attributeName="transform" type="scale" values="1;1.22;1;1.1;1;1" keyTimes="0;0.18;0.36;0.5;0.64;1" dur="1.5s" repeatCount="indefinite"/><path transform="translate(-12 -12)" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" fill="${c}"/></g></g></svg>`
+        },
+        bounce: {
+            name: '下滑双箭头',
+            tip: '段落结尾 · 引导往下滑',
+            promptUse: '放在一节结尾或过渡句之后，整行居中，提示读者继续往下看；全文 1-2 处。',
+            placement: 'block',
+            build: c => `<svg width="20" height="28" viewBox="0 0 20 28" style="display:block;margin:10px auto 4px;overflow:visible"><g fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 4;0 0" keyTimes="0;0.5;1" dur="1.5s" repeatCount="indefinite"/><path d="M3 6l7 7 7-7"><animate attributeName="opacity" values="0.25;1;0.25" dur="1.5s" repeatCount="indefinite"/></path><path d="M3 15l7 7 7-7"><animate attributeName="opacity" values="1;0.25;1" dur="1.5s" repeatCount="indefinite"/></path></g></g></svg>`
+        },
+        wave: {
+            name: '波浪分隔线',
+            tip: '大节之间 · 波浪律动',
+            promptUse: '放在两个大节之间当分隔线，代替空行，比直线更活泼；全文 1-2 处。',
+            placement: 'block',
+            build: c => {
+                let d = 'M-60 6';
+                for (let i = 0; i < 8; i++) d += ' c 7.5 -6 22.5 -6 30 0 c 7.5 6 22.5 6 30 0';
+                return `<svg width="100%" height="12" viewBox="0 0 300 12" preserveAspectRatio="none" style="display:block;margin:20px 0;overflow:visible"><g><animateTransform attributeName="transform" type="translate" from="0 0" to="-60 0" dur="2.6s" repeatCount="indefinite"/><path d="${d}" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round"/></g></svg>`;
+            }
+        },
+        progress: {
+            name: '能量进度条',
+            tip: '数据句下方 · 能量拉满',
+            promptUse: '放在讲占比、进度、完成度的数据句正下方，进度条自动涨到七成再重来，给数字一点画面感；全文 1-2 处。',
+            placement: 'block',
+            build: c => `<svg width="100%" height="10" viewBox="0 0 300 10" preserveAspectRatio="none" style="display:block;margin:4px 0 14px;overflow:visible"><rect x="0" y="2" width="300" height="6" rx="3" fill="#E9EEF6"/><rect x="0" y="2" width="0" height="6" rx="3" fill="${c}"><animate attributeName="width" values="0;210;210;0" keyTimes="0;0.55;0.9;1" calcMode="spline" keySplines="0.25 0.1 0.25 1;0 0 1 1;0.4 0 0.8 0.6" dur="4.5s" repeatCount="indefinite"/></rect></svg>`
         }
     };
 
@@ -1082,7 +1351,9 @@
         { name: '主色蓝', value: '#4F7CFF' },
         { name: '热度红', value: '#FF2442' },
         { name: '活力橙', value: '#F97316' },
-        { name: '质感紫', value: '#8B5CF6' }
+        { name: '质感紫', value: '#8B5CF6' },
+        { name: '薄荷青', value: '#14B8A6' },
+        { name: '莓果粉', value: '#EC4899' }
     ];
 
     // 只有公众号编辑器保留内嵌 SVG 与 SMIL 动画，其他平台不生效
@@ -1091,27 +1362,32 @@
     const animState = {
         enabled: false,
         color: ANIM_COLOR_PRESETS[0].value,
-        components: { pulse: true, arrow: true, underline: true, divider: true, star: true }
+        components: {
+            pulse: true, arrow: true, underline: true, divider: true, star: true,
+            typing: true, arrowflow: true, check: true, heartbeat: true,
+            bounce: true, wave: true, progress: true
+        }
     };
 
-    // 动效版交付规则：整个回复 = 一个可直接渲染的 HTML 片段（五个备选标题藏在开头注释里，不显示在正文）
+    // 动效版交付规则：整段回复 = 一篇 Markdown 成稿，五个备选标题藏在开头 HTML 注释里（不显示在正文）
     const EFFECT_DELIVER = [
-        "整段回复就是一个 HTML 片段本身：没有开场白、解释或结尾说明，不要用 Markdown 代码围栏包裹，也不要写成完整网页（不写 doctype、html、head、body）。",
+        "整段回复就是一篇 Markdown 成稿本身：没有开场白、解释或结尾说明，不要用代码围栏把整篇包起来。",
         "第一行是一条 HTML 注释，里面放五个备选标题，格式固定：<!-- 备选标题（填到标题栏用，不会显示在正文） 换行 1. ××× 换行 2. ××× 换行 3. ××× 换行 4. ××× 换行 5. ××× 换行 -->；每个 15-25 字，核心搜索词前置，五个角度互不重复（数字、悬念、反常识、痛点、获得感各取其一），可以有张力，但不能文不对题。",
-        "注释之后紧接着就是正文的 HTML：外层用一个 <section style=\"font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.8;color:#333333;letter-spacing:0.5px\"> 把全部正文包起来，正文写完即结束。",
-        "正文只允许使用这些标签：section、p、strong、span、br，以及「动效排版」一节给出的 svg 模板；样式一律写在行内 style 里，不写 class、id、<style>、<script>、事件属性，不引用任何外部图片、字体、样式表或超链接。",
-        "HTML 里不出现任何环节标注或结构标签（不写「标题候选」「开头」「钩子」「正文」「结尾」「总结」这类字样）；小标题都是带具体内容或观点的短句。",
+        "注释之后空一行，直接写 Markdown 正文，正文写完即结束。",
+        "正文只用这些 Markdown 语法：`## ` 小标题、`### ` 二级小标题、空行分段、`**加粗**`、`- ` 无序列表、`1. ` 有序列表、`> ` 引用、`---` 分隔线、标准 Markdown 表格、`![说明](图片地址)` 图片；不用 `# ` 一级标题、不用代码块、不用行内代码。",
+        "动效 SVG 模板直接以原始 HTML 形式嵌在正文对应位置（原样贴入，不要放进代码块或反引号里，不要用图片语法代替）；除动效模板外不写任何 HTML 标签。",
+        "正文里不出现任何环节标注或结构标签（不写「标题候选」「开头」「钩子」「正文」「结尾」「总结」这类字样）；小标题都是带具体内容或观点的短句。",
         "不出现待填写的内容：括号里的补充提示、XX、某某、「此处插入图片」之类一律不要。",
         "不写「本文由 AI 生成」之类的声明。"
     ];
 
-    // 动效版排版规则（把「空行分段」换成行内样式的 <p>，样式需能跟着 HTML 一起粘进公众号）
+    // 动效版排版规则（Markdown 写法；由排版页统一转换成公众号行内样式）
     const EFFECT_FORMAT = [
-        "分段：以一句一段为主，每段 1-3 句（约 20-50 字），一段只讲一个意思；每段一律写成 <p style=\"margin:0 0 16px\">…</p>，靠 margin 留段间距，不要用 <br> 攒空行。",
-        "节奏：语义转折处另起一段；最有分量的句子单独成段，用 <strong> 加粗，或按「动效排版」给它加划线强调；每 300-500 字用一个独立成行的小标题切块。",
-        "小标题：全文 3-4 个，一律写成 <p style=\"margin:32px 0 14px;font-size:18px;font-weight:700;line-height:1.5;color:#1f2733\">…</p>，每个都是带具体信息或观点的短句，读者只扫小标题也知道这一节讲什么。",
-        "不用首行缩进；段落长度刻意不均匀；需要并列列举时每条独立成一个 <p>。",
-        "强调只用 <strong> 和动效图标，不用下划线、斜体、删除线和花哨字体。"
+        "分段：空行分段，每段 1-3 句（约 20-50 字），一段只讲一个意思；不要用连续空格或 <br> 手动换行。",
+        "节奏：语义转折处另起一段；最有分量的句子单独成段，可用 **加粗**，或按「动效排版」给它加划线强调；每 300-500 字用一个 `## ` 小标题切块。",
+        "小标题：全文 3-4 个，一律用 `## ` 开头；确需再分层时用 `### `；每个都是带具体信息或观点的短句，读者只扫小标题也知道这一节讲什么。",
+        "不用首行缩进；段落长度刻意不均匀；并列列举每条独立成行、以 `- ` 开头，前后各空一行。",
+        "强调只用 **加粗** 和动效图标，不用斜体、删除线、花哨字体。"
     ];
 
     const animEffective = () => ANIM_SUPPORT_PLATFORMS.includes(currentPlatform) && animState.enabled;
@@ -1120,16 +1396,18 @@
         const c = animState.color;
         const keys = Object.keys(ANIM_COMPONENTS).filter(k => animState.components[k]);
         const lines = [
-            "正文可以穿插下面的 SVG 动效图标，让重点和转折「自己会动」。硬性约束：",
-            "- 只能原样照搬下面模板里的整段 <svg>…</svg> 代码（标签、属性、动画参数一字不改，颜色已经是本套主色，不要改色、不要缩放、不要增删属性）；同一模板可以重复使用。",
+            "正文可以穿插下面的 SVG 动效图标，让重点、转折和情绪「自己会动」。硬性约束：",
+            "- 下面是一套组件素材库，不是必做清单：通读全文后由你判断哪里值得加、挑哪种最贴切；不需要每个都用，和内容气质不搭的组件直接忽略。",
+            "- 全文总共加 4-10 处，选用的组件种类控制在 3-5 种即可，同一种组件不超过 3 次；同一段落最多 1 处，不连续三段都放，正文第一段不放。",
+            "- 只能原样照搬模板里的整段 <svg>…</svg> 代码（标签、属性、动画参数一字不改，颜色已经是本套主色，不要改色、不要缩放、不要增删属性）；同一模板可以重复使用。",
             "- 禁止 JavaScript、CSS animation / @keyframes、<style>、class；禁止引用外部图片、字体或链接；动画全部是模板里写好的无限循环 SMIL，照抄即可。",
-            "- 动效是点睛不是主角：全文总共 4-8 处，同一段落最多 1 处，不连续三段都放，正文第一段不放。",
-            "- 严格按每个组件的「位置」使用：呼吸圆点、滑动箭头、闪烁星标放在 <p> 内、与文字同行（行首或行尾）；划线强调、流光分隔线按模板整行单独放，不要包进 <p>。",
+            "- 严格按每个组件的「位置」和摆放方式使用：标注「行内」的放在段落文字里、与文字同一行（行首或行尾）；标注「整行」的按模板整段独占一行放置。",
             ""
         ];
         for (const k of keys) {
             const comp = ANIM_COMPONENTS[k];
-            lines.push(`【${comp.name}】位置：${comp.promptUse}`);
+            const way = comp.placement === 'block' ? '整行放置' : '行内放置';
+            lines.push(`【${comp.name}】${way}。${comp.promptUse}`);
             lines.push("模板：");
             lines.push(comp.build(c));
             lines.push("");
@@ -1222,23 +1500,23 @@
 
         const taskBlock = htmlMode
             ? `基于文末的素材，写一篇发布在「${platform}」的${pCfg.outputType}，并按「动效排版」一节的要求穿插内嵌 SVG 动效。
-我会把你回复的 HTML 存成 .html 用浏览器打开，全选复制后原样粘贴进公众号编辑器，不做任何删改。所以你的回复从第一个字到最后一个字，都必须是能直接渲染的成品本身；粘贴进公众号后，动效会自动循环播放。`
+我会把你这篇 Markdown 成稿粘贴进排版工具，实时预览公众号样式后一键复制到公众号编辑器，不做任何删改。所以你的回复从第一个字到最后一个字，都必须是成稿本身，Markdown 语法要规范，SVG 动效粘贴后要能直接播放。`
             : `基于文末的素材，写一篇发布在「${platform}」的${pCfg.outputType}。
 我会把你的整段回复原样复制、粘贴、发布，不做任何删改。所以你的回复从第一个字到最后一个字，都必须是成品本身。`;
 
         const deliverRules = htmlMode ? EFFECT_DELIVER : [...pCfg.deliver, ...DELIVERY_RULES];
         const formatRules = htmlMode ? EFFECT_FORMAT : pCfg.format;
         const lengthLine = htmlMode
-            ? `${pCfg.wordCount}（按纯文字统计，HTML 标签与 SVG 代码不计入）。不注水，不重复表达，不写凑字数的过渡段。`
+            ? `${pCfg.wordCount}（按纯文字统计，Markdown 符号与 SVG 代码不计入）。不注水，不重复表达，不写凑字数的过渡段。`
             : `${pCfg.wordCount}。不注水，不重复表达，不写凑字数的过渡段。`;
 
         const selfCheck = htmlMode ? [
             "最上面是开头注释里的五行编号标题，五个之间角度确实不同，且每一个都经得起「点进去是不是这个内容」的检验；注释的 <!-- 与 --> 完整成对。",
-            "注释之后只有一个外层 <section> 包住全部正文，所有标签正确闭合，正文最后一句就是回复最后一句。",
-            "正文只用了 section、p、strong、span、br 和「动效排版」给出的 svg 模板；没有任何 class、id、<style>、<script>、事件属性、外部图片或链接。",
-            "每个动效 SVG 都是模板原样（颜色也没改），全文 4-8 处、同一段最多 1 处、正文第一段没有，且都放在规定的位置上。",
+            "注释之后是规范的 Markdown 正文，正文最后一句就是回复最后一句。",
+            "正文只用了允许的 Markdown 语法，没有任何 HTML 标签（「动效排版」给出的 svg 模板除外）、class、style、<script> 或代码块。",
+            "动效是挑着用的：全文 4-10 处、只用了 3-5 种组件、同一段最多 1 处、正文第一段没有；所有 SVG 都是模板原样，行内 / 整行摆放正确。",
             "通读一遍：有没有任何需要发布者删除、替换或补充的字样？有就改掉。",
-            "有没有 Markdown 符号、环节标注、多余的备选方案或写给我的话？有就删掉。"
+            "有没有环节标注、多余的备选方案或写给我的话？有就删掉（Markdown 语法符号本身是允许的）。"
         ] : [
             "最上面是五行编号标题，五个之间角度确实不同，且每一个都经得起「点进去是不是这个内容」的检验。",
             "标题之后是正文，正文最后一句就是全文最后一句。",
@@ -1442,6 +1720,278 @@ ${material}
         showToast('ok', "素材已清空");
     }
 
+    /* ==================== 成稿排版：Markdown → 公众号 ==================== */
+
+    const WX = {
+        accent: '#4F7CFF',
+        text: '#333333',
+        title: '#1f2733',
+        sub: '#55617a'
+    };
+
+    let currentArticleHtml = '';
+
+    function escHtml(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    // 行内 Markdown → 行内样式的 HTML（样式全部内联，才能跟着粘贴进公众号）
+    function mdInline(text) {
+        const stash = [];
+        const put = html => { stash.push(html); return `\u0001S${stash.length - 1}\u0001`; };
+        let s = String(text);
+
+        // 行内代码
+        s = s.replace(/`([^`\n]+)`/g, (_, code) => put(`<code style="padding:2px 6px;margin:0 2px;background:#f1f4fa;border-radius:4px;font-size:14px;color:#d6336c;font-family:Consolas,Monaco,monospace">${escHtml(code)}</code>`));
+        // 图片
+        s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g, (_, alt, url) => put(`<img src="${escHtml(url)}" alt="${escHtml(alt)}" style="max-width:100%;height:auto;display:block;margin:16px auto;border-radius:8px">`));
+        // 链接
+        s = s.replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g, (_, label, url) => put(`<a href="${escHtml(url)}" style="color:${WX.accent};text-decoration:none;border-bottom:1px solid rgba(79,124,255,.4)">${escHtml(label)}</a>`));
+
+        s = escHtml(s);
+        // 加粗 / 删除线 / 斜体
+        s = s.replace(/\*\*([^*\n]+)\*\*/g, '<strong style="font-weight:700;color:#1f2733">$1</strong>');
+        s = s.replace(/__([^_\n]+)__/g, '<strong style="font-weight:700;color:#1f2733">$1</strong>');
+        s = s.replace(/~~([^~\n]+)~~/g, '<del style="color:#9aa4b8">$1</del>');
+        s = s.replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, '$1<em>$2</em>');
+
+        return s.replace(/\u0001S(\d+)\u0001/g, (_, i) => stash[+i]);
+    }
+
+    function wxHeading(level, txt) {
+        if (level === 1) {
+            return `<h1 style="margin:0 0 22px;font-size:22px;line-height:1.45;font-weight:800;color:${WX.title};letter-spacing:0.5px">${txt}</h1>`;
+        }
+        if (level === 2) {
+            return `<h2 style="margin:34px 0 16px;padding-left:12px;border-left:4px solid ${WX.accent};font-size:18px;line-height:1.55;font-weight:700;color:${WX.title};letter-spacing:0.5px">${txt}</h2>`;
+        }
+        if (level === 3) {
+            return `<h3 style="margin:26px 0 12px;font-size:16.5px;line-height:1.55;font-weight:700;color:${WX.title};letter-spacing:0.3px"><span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:${WX.accent};margin-right:8px;vertical-align:middle"></span>${txt}</h3>`;
+        }
+        return `<h4 style="margin:22px 0 10px;font-size:15.5px;line-height:1.6;font-weight:700;color:#3a465c">${txt}</h4>`;
+    }
+
+    // Markdown → 公众号行内样式 HTML；内嵌的 <svg> / HTML 注释 / <br> 原样保留
+    function mdToWechat(md) {
+        const store = [];
+        const stash = html => { store.push(html); return `\u0000RAW${store.length - 1}\u0000`; };
+        let src = String(md).replace(/\r\n?/g, '\n');
+        src = src.replace(/<!--[\s\S]*?-->/g, stash);
+        src = src.replace(/<svg[\s\S]*?<\/svg>/gi, stash);
+        src = src.replace(/<br\s*\/?>/gi, stash);
+
+        const rawOnly = /^\s*(?:\u0000RAW\d+\u0000\s*)+$/;
+        const isTableSep = l => /^\s*\|?\s*:?-{2,}:?\s*(?:\|\s*:?-{2,}:?\s*)+\|?\s*$/.test(l);
+        const isHr = l => /^\s{0,3}([-*_])(?:\s*\1){2,}\s*$/.test(l);
+        const isUl = l => /^\s{0,3}[-*+]\s+/.test(l);
+        const isOl = l => /^\s{0,3}\d+[.)]\s+/.test(l);
+        const isQuote = l => /^\s{0,3}>\s?/.test(l);
+        const isHeading = l => /^\s{0,3}(#{1,6})\s+/.test(l);
+        const isFence = l => /^\s*```/.test(l);
+        const isTableStart = (lines, idx) => lines[idx].includes('|') && idx + 1 < lines.length && isTableSep(lines[idx + 1]);
+
+        function isBlockStart(lines, idx) {
+            const l = lines[idx];
+            return rawOnly.test(l) || isFence(l) || isHeading(l) || isHr(l) || isQuote(l) || isUl(l) || isOl(l) || isTableStart(lines, idx);
+        }
+
+        function parseRow(r) {
+            return r.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+        }
+
+        function parseBlocks(text) {
+            const lines = text.split('\n');
+            const out = [];
+            let i = 0;
+            while (i < lines.length) {
+                const line = lines[i];
+                if (/^\s*$/.test(line)) { i++; continue; }
+
+                // 独占一行的原始块（SVG 动效、HTML 注释等）：原样输出，不包 <p>
+                if (rawOnly.test(line)) { out.push(line.trim()); i++; continue; }
+
+                // 代码围栏
+                if (isFence(line)) {
+                    const buf = [];
+                    i++;
+                    while (i < lines.length && !isFence(lines[i])) { buf.push(lines[i]); i++; }
+                    i++;
+                    out.push(`<pre style="margin:16px 0;padding:12px 14px;background:#f6f8fc;border:1px solid #eaeef6;border-radius:8px;overflow-x:auto;font-size:13px;line-height:1.65;color:#334155;font-family:Consolas,Monaco,monospace"><code style="font-family:Consolas,Monaco,monospace;white-space:pre">${escHtml(buf.join('\n'))}</code></pre>`);
+                    continue;
+                }
+
+                // 标题
+                const hm = line.match(/^\s{0,3}(#{1,6})\s+(.*?)\s*#*\s*$/);
+                if (hm) { out.push(wxHeading(hm[1].length, mdInline(hm[2]))); i++; continue; }
+
+                // 分隔线
+                if (isHr(line)) {
+                    out.push(`<p style="margin:26px 0;text-align:center;color:#b6c0d4;letter-spacing:8px;font-size:14px;line-height:1">· · ·</p>`);
+                    i++; continue;
+                }
+
+                // 引用块
+                if (isQuote(line)) {
+                    const buf = [];
+                    while (i < lines.length && isQuote(lines[i])) {
+                        buf.push(lines[i].replace(/^\s{0,3}>\s?/, ''));
+                        i++;
+                    }
+                    out.push(`<section style="margin:18px 0;padding:12px 16px;background:#f6f8fc;border-left:3px solid ${WX.accent};border-radius:6px;color:${WX.sub};font-size:15px;line-height:1.8">${parseBlocks(buf.join('\n'))}</section>`);
+                    continue;
+                }
+
+                // 表格
+                if (isTableStart(lines, i)) {
+                    const head = parseRow(line);
+                    i += 2;
+                    const rows = [];
+                    while (i < lines.length && lines[i].includes('|') && !/^\s*$/.test(lines[i])) {
+                        rows.push(parseRow(lines[i]));
+                        i++;
+                    }
+                    const cell = `padding:8px 10px;border:1px solid #dfe5f0;font-size:14px;line-height:1.65;text-align:left;vertical-align:top;`;
+                    const ths = head.map(c => `<th style="${cell}background:#f2f6ff;color:${WX.title};font-weight:700">${mdInline(c)}</th>`).join('');
+                    const trs = rows.map(r => `<tr>${head.map((_, idx) => `<td style="${cell}color:#3b4659">${mdInline(r[idx] || '')}</td>`).join('')}</tr>`).join('');
+                    out.push(`<section style="margin:16px 0;overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.65;color:#3b4659"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></section>`);
+                    continue;
+                }
+
+                // 无序列表
+                if (isUl(line)) {
+                    const items = [];
+                    while (i < lines.length && isUl(lines[i])) {
+                        items.push(lines[i].replace(/^\s{0,3}[-*+]\s+/, ''));
+                        i++;
+                    }
+                    const lis = items.map(t => `<section style="display:flex;align-items:flex-start;margin:0 0 9px;font-size:16px;line-height:1.8;color:${WX.text}"><span style="flex-shrink:0;width:18px;color:${WX.accent};font-weight:700;line-height:1.8">•</span><span style="flex:1;min-width:0">${mdInline(t)}</span></section>`).join('');
+                    out.push(`<section style="margin:0 0 16px">${lis}</section>`);
+                    continue;
+                }
+
+                // 有序列表
+                if (isOl(line)) {
+                    const items = [];
+                    let n = 0;
+                    while (i < lines.length && isOl(lines[i])) {
+                        n++;
+                        const mm = lines[i].match(/^\s{0,3}(\d+)[.)]\s+/);
+                        items.push({ num: mm ? mm[1] : n, text: lines[i].replace(/^\s{0,3}\d+[.)]\s+/, '') });
+                        i++;
+                    }
+                    const lis = items.map(it => `<section style="display:flex;align-items:flex-start;margin:0 0 9px;font-size:16px;line-height:1.8;color:${WX.text}"><span style="flex-shrink:0;min-width:22px;color:${WX.accent};font-weight:700;line-height:1.8">${it.num}.</span><span style="flex:1;min-width:0">${mdInline(it.text)}</span></section>`).join('');
+                    out.push(`<section style="margin:0 0 16px">${lis}</section>`);
+                    continue;
+                }
+
+                // 普通段落：连续非空行，遇到下一个块开头即止；段内换行按软换行保留
+                const buf = [];
+                while (i < lines.length && !/^\s*$/.test(lines[i])) {
+                    if (buf.length > 0 && isBlockStart(lines, i)) break;
+                    buf.push(lines[i].trim());
+                    i++;
+                }
+                out.push(`<p style="margin:0 0 16px;font-size:16px;line-height:1.8;color:${WX.text};letter-spacing:0.5px;text-align:justify">${buf.map(l => mdInline(l)).join('<br>')}</p>`);
+            }
+            return out.join('\n');
+        }
+
+        const html = parseBlocks(src);
+        return html.replace(/\u0000RAW(\d+)\u0000/g, (_, n) => store[+n]);
+    }
+
+    function sanitizeRawHtml(html) {
+        return String(html)
+            .replace(/<(script|style|iframe|object|embed)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
+            .replace(/<(script|style|iframe|object|embed)\b[^>]*\/?>/gi, '')
+            .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+            .replace(/(href|src)\s*=\s*(["'])\s*javascript:[\s\S]*?\2/gi, '$1=$2#$2');
+    }
+
+    function looksLikeHtmlDoc(raw) {
+        const rest = String(raw).replace(/<!--[\s\S]*?-->/g, '').trim();
+        if (!/^<(section|div|article|p|h[1-6]|table|blockquote)\b/i.test(rest)) return false;
+        return /<\/(section|div|article|p|h[1-6]|table|blockquote)>/i.test(rest);
+    }
+
+    function buildWechatArticle(raw) {
+        if (looksLikeHtmlDoc(raw)) {
+            return { html: sanitizeRawHtml(raw.trim()), mode: 'html' };
+        }
+        const base = `font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.8;color:${WX.text};letter-spacing:0.5px;word-break:break-word;`;
+        return { html: `<section style="${base}">\n${mdToWechat(raw)}\n</section>`, mode: 'md' };
+    }
+
+    const EMPTY_PREVIEW = `<div class="wx-empty">${svg('<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M10 18h4"/>', 34, 1.6)}粘贴 AI 成稿后<br>这里实时显示公众号样式</div>`;
+
+    function renderArticle() {
+        const input = document.getElementById('mdInput');
+        const raw = input.value;
+        document.getElementById('mdCount').textContent = raw.length;
+        const preview = document.getElementById('wxPreview');
+        const tag = document.getElementById('mdModeTag');
+        if (!raw.trim()) {
+            currentArticleHtml = '';
+            preview.innerHTML = EMPTY_PREVIEW;
+            tag.textContent = '待粘贴';
+            tag.className = 'meta-tag neutral';
+            return;
+        }
+        const res = buildWechatArticle(raw);
+        currentArticleHtml = res.html;
+        preview.innerHTML = res.html;
+        tag.textContent = res.mode === 'html' ? '识别为 HTML 片段' : 'Markdown 已渲染';
+        tag.className = 'meta-tag';
+    }
+
+    async function copyArticle() {
+        const raw = document.getElementById('mdInput').value;
+        if (!raw.trim() || !currentArticleHtml) {
+            showToast('warn', '先把 AI 成稿粘贴进来');
+            return;
+        }
+        const html = currentArticleHtml;
+        const done = () => showToast('ok', '已复制为公众号格式，去编辑器 Ctrl+V 粘贴');
+        try {
+            if (navigator.clipboard && window.ClipboardItem) {
+                await navigator.clipboard.write([new ClipboardItem({
+                    'text/html': new Blob([html], { type: 'text/html' }),
+                    'text/plain': new Blob([raw], { type: 'text/plain' })
+                })]);
+                return done();
+            }
+        } catch (e) { /* 回退到选区复制 */ }
+
+        try {
+            const el = document.getElementById('wxPreview');
+            const range = document.createRange();
+            range.selectNodeContents(el);
+            const sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(range);
+            const ok = document.execCommand('copy');
+            sel.removeAllRanges();
+            if (ok) return done();
+        } catch (e) { /* 走下面的报错 */ }
+        showToast('err', '复制失败，请在预览区全选后手动 Ctrl+C');
+    }
+
+    function clearMd() {
+        const input = document.getElementById('mdInput');
+        if (!input.value) { input.focus(); return; }
+        input.value = '';
+        renderArticle();
+        input.focus();
+        showToast('ok', '成稿已清空');
+    }
+
+    function switchPane(pane) {
+        document.querySelectorAll('.mode-tab').forEach(b => b.classList.toggle('active', b.dataset.pane === pane));
+        document.getElementById('promptPane').style.display = pane === 'promptPane' ? '' : 'none';
+        document.getElementById('articlePane').style.display = pane === 'articlePane' ? '' : 'none';
+        try { localStorage.setItem('aiPromptTool.pane', pane); } catch (e) { /* ignore */ }
+    }
+
     function showToast(type, message) {
         const toast = document.getElementById('toast');
         const iconMap = {
@@ -1463,12 +2013,19 @@ ${material}
         refreshPrompt();
     });
 
-    // Ctrl / Cmd + Enter 一键复制
+    // Ctrl / Cmd + Enter 一键复制（在成稿排版页复制成稿，否则复制提示词）
     document.addEventListener('keydown', e => {
         if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
             e.preventDefault();
-            copyResult();
+            const articleOpen = document.getElementById('articlePane').style.display !== 'none';
+            if (articleOpen) copyArticle(); else copyResult();
         }
+    });
+
+    // 成稿排版：输入 Markdown 实时渲染公众号预览；Tab 切换
+    document.getElementById('mdInput').addEventListener('input', renderArticle);
+    document.querySelectorAll('.mode-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchPane(btn.dataset.pane));
     });
 
     // 动效开关：点击 / 键盘均可切换
@@ -1484,6 +2041,10 @@ ${material}
     restoreState();
     renderPlatforms();
     renderDomains();
+    renderArticle();
+    try {
+        if (localStorage.getItem('aiPromptTool.pane') === 'articlePane') switchPane('articlePane');
+    } catch (e) { /* ignore */ }
 </script>
 
 </body>
