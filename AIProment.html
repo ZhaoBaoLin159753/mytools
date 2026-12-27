@@ -144,6 +144,24 @@
             color: var(--text-sub);
             margin-left: auto;
         }
+        .section-label.collapsible {
+            cursor: pointer;
+            user-select: none;
+        }
+        .section-label.collapsible:hover,
+        .section-label.collapsible:hover .tip {
+            color: var(--primary-deep);
+        }
+        .collapse-chevron {
+            color: var(--text-sub);
+            flex-shrink: 0;
+            margin-left: -3px;
+            transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1), color 0.22s;
+        }
+        .section-label.collapsible[aria-expanded="true"] .collapse-chevron {
+            transform: rotate(180deg);
+            color: var(--primary);
+        }
 
         /* ==================== 平台卡片 ==================== */
         .platform-grid {
@@ -828,11 +846,12 @@
 
                 <!-- 动效排版 -->
                 <div id="animSection">
-                    <div class="section-label">
+                    <div class="section-label collapsible" id="animToggle" role="button" tabindex="0" aria-expanded="false" aria-controls="animPanel" title="点击展开 / 收起动效设置">
                         <span class="no">3</span> 动效排版（SVG 动画）
-                        <span class="tip">仅公众号支持 · AI 按内容自选</span>
+                        <span class="tip" id="animSummary">未启用 · 点击展开设置</span>
+                        <svg class="collapse-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                     </div>
-                    <div class="anim-panel" id="animPanel">
+                    <div class="anim-panel" id="animPanel" style="display:none;">
                         <div class="anim-head">
                             <div class="anim-title">
                                 <span class="anim-switch" id="animSwitch" role="switch" aria-checked="false" tabindex="0" title="启用 / 关闭内嵌 SVG 动效"><span class="anim-knob"></span></span>
@@ -1279,9 +1298,11 @@
         },
         underline: {
             name: '划线强调',
-            tip: '金句下方 · 自动划出',
-            promptUse: '放在全文最有分量的那一句正下方：那一句先用 <p> 单独成段，再紧跟一行这个 svg（单独成行，不包进 <p>）；全文 1-2 处。',
-            build: c => `<svg width="100%" height="8" viewBox="0 0 300 8" preserveAspectRatio="none" style="display:block;margin-top:2px;overflow:visible"><path d="M3 4H297" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-dasharray="294" stroke-dashoffset="294"><animate attributeName="stroke-dashoffset" values="294;0;0;294" keyTimes="0;0.32;0.82;1" calcMode="spline" keySplines="0.4 0 0.2 1;0 0 1 1;0.4 0 0.2 1" dur="4s" repeatCount="indefinite"/></path></svg>`
+            tip: '贴在文字下方 · 长度随文字',
+            promptUse: '把要强调的那一句短句（20 字以内，保证一行放得下）替换掉模板里的「被强调的短句」五个字，整段模板放回该句原位；下划线只贴着这段文字的正下方、长度和文字一样宽，绝不单独占一行。全文 1-2 处。',
+            // 卡片预览用紧凑版：模板本身带占位文字，直接塞进小预览框会溢出
+            preview: c => `<span style="display:inline-block;line-height:1.2;font-size:10px;color:#55617a;text-align:center">重点<svg width="100%" height="6" viewBox="0 0 200 8" preserveAspectRatio="none" style="display:block;width:100%;height:6px;margin-top:-1px;overflow:visible"><path d="M2 4H198" fill="none" stroke="${c}" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="196" stroke-dashoffset="196"><animate attributeName="stroke-dashoffset" values="196;0;0;196" keyTimes="0;0.32;0.82;1" calcMode="spline" keySplines="0.4 0 0.2 1;0 0 1 1;0.4 0 0.2 1" dur="4s" repeatCount="indefinite"/></path></svg></span>`,
+            build: c => `<span style="display:inline-block;line-height:1.6;vertical-align:bottom">被强调的短句<svg width="100%" height="7" viewBox="0 0 200 8" preserveAspectRatio="none" style="display:block;width:100%;height:7px;margin-top:-2px;overflow:visible"><path d="M2 4H198" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-dasharray="196" stroke-dashoffset="196"><animate attributeName="stroke-dashoffset" values="196;0;0;196" keyTimes="0;0.32;0.82;1" calcMode="spline" keySplines="0.4 0 0.2 1;0 0 1 1;0.4 0 0.2 1" dur="4s" repeatCount="indefinite"/></path></svg></span>`
         },
         divider: {
             name: '流光分隔线',
@@ -1337,12 +1358,13 @@
                 return `<svg width="100%" height="12" viewBox="0 0 300 12" preserveAspectRatio="none" style="display:block;margin:20px 0;overflow:visible"><g><animateTransform attributeName="transform" type="translate" from="0 0" to="-60 0" dur="2.6s" repeatCount="indefinite"/><path d="${d}" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round"/></g></svg>`;
             }
         },
-        progress: {
-            name: '能量进度条',
-            tip: '数据句下方 · 能量拉满',
-            promptUse: '放在讲占比、进度、完成度的数据句正下方，进度条自动涨到七成再重来，给数字一点画面感；全文 1-2 处。',
-            placement: 'block',
-            build: c => `<svg width="100%" height="10" viewBox="0 0 300 10" preserveAspectRatio="none" style="display:block;margin:4px 0 14px;overflow:visible"><rect x="0" y="2" width="300" height="6" rx="3" fill="#E9EEF6"/><rect x="0" y="2" width="0" height="6" rx="3" fill="${c}"><animate attributeName="width" values="0;210;210;0" keyTimes="0;0.55;0.9;1" calcMode="spline" keySplines="0.25 0.1 0.25 1;0 0 1 1;0.4 0 0.8 0.6" dur="4.5s" repeatCount="indefinite"/></rect></svg>`
+        morph: {
+            name: '字词变形',
+            tip: '关键词 ↔ 图标 · AI 自绘',
+            custom: true,
+            promptUse: '从正文里挑 1-3 个最有画面感的具体名词、企业/品牌名或产品词，把那个词直接替换成按骨架自绘的 SVG：原词 → 对应简笔图标或简化标志（弹跳出现）→ 变回原词，无限循环。',
+            // 示例 + 卡片预览共用：耳机 ↔ 耳机图标
+            build: c => `<span style="display:inline-block;vertical-align:-4px;height:24px;width:36px"><svg width="36" height="24" viewBox="0 0 36 24" style="display:block;overflow:visible"><g><animate attributeName="opacity" values="1;1;0;0;1;1" keyTimes="0;0.46;0.52;0.86;0.92;1" dur="4.4s" repeatCount="indefinite"/><text x="18" y="18" text-anchor="middle" font-size="16" font-weight="600" font-family="-apple-system,PingFang SC,Microsoft YaHei,sans-serif" fill="#1f2733">耳机</text></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.46;0.52;0.86;0.92;1" dur="4.4s" repeatCount="indefinite"/><g transform="translate(18 12)"><g><animateTransform attributeName="transform" type="scale" values="0.7;1.1;1;1;0.7" keyTimes="0;0.52;0.62;0.86;0.92" dur="4.4s" repeatCount="indefinite"/><g transform="translate(-10 -10)"><path d="M4 11 v-2 a6 6 0 0 1 12 0 v2" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"/><rect x="2.5" y="10.5" width="3.5" height="6.5" rx="1.5" fill="${c}"/><rect x="14" y="10.5" width="3.5" height="6.5" rx="1.5" fill="${c}"/></g></g></g></g></svg></span>`
         }
     };
 
@@ -1365,7 +1387,7 @@
         components: {
             pulse: true, arrow: true, underline: true, divider: true, star: true,
             typing: true, arrowflow: true, check: true, heartbeat: true,
-            bounce: true, wave: true, progress: true
+            bounce: true, wave: true, morph: true
         }
     };
 
@@ -1392,6 +1414,22 @@
 
     const animEffective = () => ANIM_SUPPORT_PLATFORMS.includes(currentPlatform) && animState.enabled;
 
+    function buildMorphRules(c) {
+        const ex = ANIM_COMPONENTS.morph.build(c);
+        return [
+            "【字词变形】行内放置，自绘不照抄：从正文里挑 1-3 个最有画面感的具体名词、企业/品牌名或产品词（如「耳机」「电池」「华为」这类），把正文里那个词直接替换成下面骨架的自绘 SVG，实现「原词 → 对应简笔图标或简化标志（带弹跳）→ 变回原词」的无限循环。",
+            "必须严格套用骨架和动画参数，只替换用词、W / cx 和图标图形：",
+            "1. 外层：<span style=\"display:inline-block;vertical-align:-4px;height:24px;width:Wpx\"><svg width=\"W\" height=\"24\" viewBox=\"0 0 W 24\" style=\"display:block;overflow:visible\">…</svg></span>。W = 词语显示宽度：每个汉字按 16px、英文/数字约 9px 估算，再加 4px 余量；cx = W/2（取整）。",
+            "2. 文字层：<g><animate attributeName=\"opacity\" values=\"1;1;0;0;1;1\" keyTimes=\"0;0.46;0.52;0.86;0.92;1\" dur=\"4.4s\" repeatCount=\"indefinite\"/><text x=\"cx\" y=\"18\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"600\" font-family=\"-apple-system,PingFang SC,Microsoft YaHei,sans-serif\" fill=\"#1f2733\">原词</text></g>——「原词」要保留、颜色字号不许改。",
+            "3. 图标层：<g opacity=\"0\"> + opacity 动画 values=\"0;0;1;1;0;0\" keyTimes=\"0;0.46;0.52;0.86;0.92;1\" dur=\"4.4s\"；里面依次套 <g transform=\"translate(cx 12)\"> → <g>（带 animateTransform type=\"scale\" values=\"0.7;1.1;1;1;0.7\" keyTimes=\"0;0.52;0.62;0.86;0.92\" dur=\"4.4s\" repeatCount=\"indefinite\"）→ <g transform=\"translate(-10 -10)\">，最里层用 0~20 坐标画图标（画在 20×20 内）。",
+            `4. 图标要求：最多 8 个图形元素，一眼能认出是什么；线条用 stroke="${c}"、stroke-width="2"、fill="none"、stroke-linecap="round"、stroke-linejoin="round"，少量实心形状可 fill="${c}"；颜色只用 ${c}；企业/品牌名可画它的简化标志（如字母方框、经典轮廓），不写宣传语、不加文字；禁止引用图片、emoji、外部字体、脚本、class。`,
+            "5. W 估算宁宽勿窄，避免原词被裁切或图标和文字错位；span 高度固定 24px，不许撑高行距；变形只发生在原词位置，不换行。",
+            "6. 全文只用 1-3 处；优先选不在第一段里的具体名词，同一段最多 1 个；不要每个名词都变。",
+            "示例（「耳机」的完整骨架，只示范结构，不要照抄这个词和图形）：",
+            ex
+        ].join("\n");
+    }
+
     function buildAnimRules() {
         const c = animState.color;
         const keys = Object.keys(ANIM_COMPONENTS).filter(k => animState.components[k]);
@@ -1399,13 +1437,19 @@
             "正文可以穿插下面的 SVG 动效图标，让重点、转折和情绪「自己会动」。硬性约束：",
             "- 下面是一套组件素材库，不是必做清单：通读全文后由你判断哪里值得加、挑哪种最贴切；不需要每个都用，和内容气质不搭的组件直接忽略。",
             "- 全文总共加 4-10 处，选用的组件种类控制在 3-5 种即可，同一种组件不超过 3 次；同一段落最多 1 处，不连续三段都放，正文第一段不放。",
-            "- 只能原样照搬模板里的整段 <svg>…</svg> 代码（标签、属性、动画参数一字不改，颜色已经是本套主色，不要改色、不要缩放、不要增删属性）；同一模板可以重复使用。",
+            "- 固定组件只能原样照搬模板里的整段代码（标签、属性、动画参数一字不改，颜色已经是本套主色，不要改色、不要缩放、不要增删属性）；同一模板可以重复使用。两个例外：「划线强调」把占位文字「被强调的短句」替换成正文原句；「字词变形」按它自己的说明自绘，不照抄示例。",
             "- 禁止 JavaScript、CSS animation / @keyframes、<style>、class；禁止引用外部图片、字体或链接；动画全部是模板里写好的无限循环 SMIL，照抄即可。",
             "- 严格按每个组件的「位置」和摆放方式使用：标注「行内」的放在段落文字里、与文字同一行（行首或行尾）；标注「整行」的按模板整段独占一行放置。",
+            "- 划线强调只贴在文字正下方、宽度跟随文字，不要给它加底轨、色块或整行横条；想强调数字时直接用 **加粗** 或划线强调即可。",
             ""
         ];
         for (const k of keys) {
             const comp = ANIM_COMPONENTS[k];
+            if (comp.custom) {
+                lines.push(buildMorphRules(c));
+                lines.push("");
+                continue;
+            }
             const way = comp.placement === 'block' ? '整行放置' : '行内放置';
             lines.push(`【${comp.name}】${way}。${comp.promptUse}`);
             lines.push("模板：");
@@ -1514,7 +1558,9 @@
             "最上面是开头注释里的五行编号标题，五个之间角度确实不同，且每一个都经得起「点进去是不是这个内容」的检验；注释的 <!-- 与 --> 完整成对。",
             "注释之后是规范的 Markdown 正文，正文最后一句就是回复最后一句。",
             "正文只用了允许的 Markdown 语法，没有任何 HTML 标签（「动效排版」给出的 svg 模板除外）、class、style、<script> 或代码块。",
-            "动效是挑着用的：全文 4-10 处、只用了 3-5 种组件、同一段最多 1 处、正文第一段没有；所有 SVG 都是模板原样，行内 / 整行摆放正确。",
+            "动效是挑着用的：全文 4-10 处、只用了 3-5 种组件、同一段最多 1 处、正文第一段没有；固定组件除「被强调的短句」占位外均为原样，行内 / 整行摆放正确。",
+            "字词变形按骨架自绘：原词保留在 <text> 里没丢、W 够宽没裁字、图标画在 20×20 内没越界，动画的 keyTimes / dur 和骨架一致；全文 1-3 处且不在第一段。",
+            "划线强调只贴在文字正下方、线很细、宽度随文字，没有孤零零占一整行的横条或色块。",
             "通读一遍：有没有任何需要发布者删除、替换或补充的字样？有就改掉。",
             "有没有环节标注、多余的备选方案或写给我的话？有就删掉（Markdown 语法符号本身是允许的）。"
         ] : [
@@ -1592,6 +1638,14 @@ ${material}
         stateText.classList.toggle('on', animState.enabled);
         stateText.textContent = !supported ? '仅公众号可用' : (animState.enabled ? '已启用' : '未启用');
 
+        // 折叠时的标题栏摘要
+        const candidateCount = Object.keys(ANIM_COMPONENTS).filter(k => animState.components[k]).length;
+        const summary = document.getElementById('animSummary');
+        if (summary) {
+            if (!supported) summary.textContent = '仅公众号可用';
+            else summary.textContent = (animState.enabled ? '已启用' : '未启用') + ` · ${candidateCount} 个候选`;
+        }
+
         // 颜色
         colors.innerHTML = '';
         for (const preset of ANIM_COLOR_PRESETS) {
@@ -1616,7 +1670,7 @@ ${material}
             item.className = 'anim-item' + (on ? ' active' : '');
             item.title = on ? '点击取消该组件' : '点击启用该组件';
             item.innerHTML = `
-                <div class="anim-preview">${comp.build(animState.color)}</div>
+                <div class="anim-preview">${comp.preview ? comp.preview(animState.color) : comp.build(animState.color)}</div>
                 <div class="anim-item-info">
                     <div class="anim-item-name">${comp.name}</div>
                     <div class="anim-item-tip">${comp.tip}</div>
@@ -1648,6 +1702,21 @@ ${material}
         renderAnim();
         refreshPrompt();
         showToast('ok', animState.enabled ? '已开启 SVG 动效，提示词已更新' : '已关闭 SVG 动效');
+    }
+
+    // 动效面板折叠 / 展开（默认折叠，省地方）
+    function setAnimOpen(open, persist = true) {
+        const panel = document.getElementById('animPanel');
+        const toggle = document.getElementById('animToggle');
+        panel.style.display = open ? '' : 'none';
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (persist) {
+            try { localStorage.setItem('aiPromptTool.animOpen', open ? '1' : '0'); } catch (e) { /* ignore */ }
+        }
+    }
+
+    function toggleAnimOpen() {
+        setAnimOpen(document.getElementById('animPanel').style.display === 'none');
     }
 
     function saveState() {
@@ -1777,6 +1846,8 @@ ${material}
         const stash = html => { store.push(html); return `\u0000RAW${store.length - 1}\u0000`; };
         let src = String(md).replace(/\r\n?/g, '\n');
         src = src.replace(/<!--[\s\S]*?-->/g, stash);
+        // 含内嵌 SVG 的行内/行级 span 包装（如「划线强调」模板）：整段原样保留
+        src = src.replace(/<span\b[^>]*>[\s\S]*?<\/span>/gi, stash);
         src = src.replace(/<svg[\s\S]*?<\/svg>/gi, stash);
         src = src.replace(/<br\s*\/?>/gi, stash);
 
@@ -2037,14 +2108,24 @@ ${material}
         }
     });
 
+    // 动效面板：点击标题栏 / 键盘展开收起
+    document.getElementById('animToggle').addEventListener('click', toggleAnimOpen);
+    document.getElementById('animToggle').addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleAnimOpen();
+        }
+    });
+
     // 初始化：恢复上次的选择与素材，再渲染（渲染会触发首次生成）
     restoreState();
     renderPlatforms();
     renderDomains();
     renderArticle();
     try {
+        setAnimOpen(localStorage.getItem('aiPromptTool.animOpen') === '1', false);
         if (localStorage.getItem('aiPromptTool.pane') === 'articlePane') switchPane('articlePane');
-    } catch (e) { /* ignore */ }
+    } catch (e) { setAnimOpen(false, false); }
 </script>
 
 </body>
